@@ -1,0 +1,2463 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Refik Webmap | FİLE Market Rehberi</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  const supabaseClient = supabase.createClient(
+    'https://supabase.com/',
+    'sb_publishable_-UDcMj1ySGHhuEnk9kCXKg_EqjEa0g8'
+  );
+</script>
+  <style>
+    :root {
+      --navy: #0f233b;
+      --navy-2: #1c3d63;
+      --accent: #0f766e;
+      --accent-2: #0284c7;
+      --accent-soft: rgba(228, 77, 38, 0.22);
+      --bg: #ffe5d6;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #5b6b7d;
+      --line: #dbe3ec;
+      --danger: #dc2626;
+      --ok: #15803d;
+      --shadow: 0 18px 42px -14px rgba(15, 35, 59, 0.16);
+      --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --motion-dur: 0.45s;
+      --pull-expand: 0;
+    }
+
+    html[data-theme="dark"] {
+      --navy: #09121e;
+      --navy-2: #13253c;
+      --accent: #2dd4bf;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --bg: #120704;
+      --surface: rgba(28, 14, 8, 0.94);
+      --surface-solid: #1c0e08;
+      --surface-2: #26120a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #4d2211;
+      --shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body, header, .auth-shell, .card, .toolbar input, .account-box, .admin-drawer,
+    .drawer-header, .drawer-body, .kpi-card, .list-box, .call-picker-card,
+    .confirm-card, .announcement-bar, .code-badge, input, textarea, select,
+    button, .link {
+      transition: background-color 0.55s var(--motion-ease),
+                  background 0.55s var(--motion-ease),
+                  color 0.45s var(--motion-ease),
+                  border-color 0.5s var(--motion-ease),
+                  box-shadow 0.55s var(--motion-ease),
+                  transform 0.28s var(--motion-ease);
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, var(--accent-soft), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(228, 77, 38, 0.24), transparent 42%),
+        var(--bg);
+      font: 15px/1.55 "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.26;
+      z-index: 0;
+      width: 380px;
+      height: 380px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      top: -90px;
+      right: -80px;
+      transition: transform 0.9s var(--motion-ease), background 0.6s var(--motion-ease), opacity 0.6s var(--motion-ease);
+    }
+    html[data-theme="dark"] .ambient-orb {
+      opacity: 0.22;
+      transform: translate3d(-40px, 35px, 0) scale(1.15);
+    }
+
+    .app-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      background: #000000 !important;
+      color: #ffffff;
+      min-height: 245px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: calc(24px + var(--pull-expand) * 26px) max(18px, calc((100% - 1100px) / 2)) calc(18px + var(--pull-expand) * 30px);
+      box-shadow: var(--shadow);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      will-change: padding-top, padding-bottom;
+    }
+
+    header .header-top,
+    header .hero-media,
+    header h1,
+    header p,
+    header .announcement-bar {
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon-badge {
+      width: 62px;
+      height: 62px;
+      border-radius: 25%;
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 12px rgba(56, 189, 248, 0.28);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transform: scale(calc(1 + var(--pull-expand) * 0.22));
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+    .brand-icon-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
+    }
+
+    .refik-logo-trace .logo-trace-path {
+      fill: none;
+      stroke: #38bdf8;
+      stroke-width: 14px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation:
+        logoTraceDashArray 6.25s ease-in-out infinite,
+        logoTraceDashOffset 6.25s linear infinite;
+    }
+    .refik-logo-trace .logo-t2 { animation-delay: -0.6s, -0.6s; stroke: #7dd3fc; }
+    .refik-logo-trace .logo-t3 { animation-delay: -1.2s, -1.2s; stroke: #ffffff; }
+    .refik-logo-trace .logo-t4 { animation-delay: -1.8s, -1.8s; stroke: #38bdf8; }
+    .refik-logo-trace .logo-t5 { animation-delay: -2.4s, -2.4s; stroke: #2dd4bf; stroke-width: 11px; }
+    .refik-logo-trace .logo-t6 { animation-delay: -3.0s, -3.0s; stroke: #38bdf8; }
+    .refik-logo-trace .logo-t7 { animation-delay: -3.6s, -3.6s; stroke: #7dd3fc; }
+    .refik-logo-trace .logo-t8 { animation-delay: -4.2s, -4.2s; stroke: #ffffff; }
+    .refik-logo-trace .logo-t9 { animation-delay: -4.8s, -4.8s; stroke: #2dd4bf; }
+
+    @keyframes logoTraceDashArray {
+      0% { stroke-dasharray: 0 1 359 0; }
+      50% { stroke-dasharray: 0 359 1 0; }
+      100% { stroke-dasharray: 359 1 0 0; }
+    }
+
+    @keyframes logoTraceDashOffset {
+      0% { stroke-dashoffset: 365; }
+      100% { stroke-dashoffset: 5; }
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px) scale(calc(1 + var(--pull-expand) * 0.22)); }
+      50% { transform: translateY(-3px) scale(calc(1.04 + var(--pull-expand) * 0.22)); }
+    }
+
+    header .brand {
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      font-size: calc(18px + var(--pull-expand) * 3.5px);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .themeToggle {
+      color: #fde047;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+      background: transparent;
+      border: none;
+    }
+
+    .st-sunMoonThemeToggleBtn {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .st-sunMoonThemeToggleBtn .themeToggleInput {
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .st-sunMoonThemeToggleBtn svg {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      transition: transform 0.4s ease, color 0.35s ease;
+      transform-origin: center;
+    }
+
+    .st-sunMoonThemeToggleBtn svg .sunMoon {
+      transform-origin: center;
+      transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .st-sunMoonThemeToggleBtn svg .sunRay {
+      transform-origin: center;
+      transform: scale(0);
+      transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease;
+    }
+
+    .st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg {
+      transform: rotate(40deg);
+    }
+
+    .st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg .sunMoon {
+      transform: scale(0.55);
+    }
+
+    .st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg .sunRay {
+      transform: scale(1);
+    }
+
+    .st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg .sunRay1 { transition-delay: 0.05s; }
+    .st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg .sunRay2 { transition-delay: 0.1s; }
+    .st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg .sunRay3 { transition-delay: 0.15s; }
+    .st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg .sunRay4 { transition-delay: 0.2s; }
+    .st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg .sunRay5 { transition-delay: 0.25s; }
+    .st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg .sunRay6 { transition-delay: 0.3s; }
+
+    .header-sync-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .header-sync-btn[hidden] {
+      display: none !important;
+    }
+    .header-sync-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+    .header-sync-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+    .header-sync-btn.spinning svg {
+      animation: spinSyncOnce 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .header-sync-btn.synced {
+      border-color: #34d399;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.18);
+    }
+    @keyframes spinSyncOnce {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hamburger-btn {
+      width: 44px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .hamburger-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .hamburger-btn span {
+      display: block;
+      width: 20px;
+      height: 2.2px;
+      border-radius: 2px;
+      background: #ffffff;
+      transition: transform 0.3s var(--motion-ease), opacity 0.25s ease;
+    }
+    .hamburger-btn.open span:nth-child(1) { transform: translateY(7.2px) rotate(45deg); }
+    .hamburger-btn.open span:nth-child(2) { opacity: 0; }
+    .hamburger-btn.open span:nth-child(3) { transform: translateY(-7.2px) rotate(-45deg); }
+
+    header h1 {
+      margin: auto 0 4px;
+      padding-top: 18px;
+      font-size: calc(25px + var(--pull-expand) * 5.5px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    header p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: calc(13px + var(--pull-expand) * 1.5px);
+    }
+
+    .announcement-bar {
+      margin-top: 16px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 13.5px;
+      display: none;
+    }
+    .announcement-bar.active { display: block; }
+
+    header .weave-banner-wrap {
+      position: absolute;
+      top: 50%;
+      left: 56%;
+      width: 160px;
+      height: 160px;
+      transform: translate(-50%, -50%) scale(calc(1.18 + var(--pull-expand) * 0.24));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    header .weave-banner-wrap .loader {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      transform-style: preserve-3d;
+      perspective: 1200px;
+      display: block;
+    }
+
+    header .weave-banner-wrap .node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      background: #ffaa00;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 20px #ffaa00, 0 0 40px rgba(255, 170, 0, 0.6);
+      animation: nodePulse 1.6s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+    }
+
+    header .weave-banner-wrap .thread {
+      position: absolute;
+      background: linear-gradient(90deg, transparent, rgba(255, 170, 0, 0.8), transparent);
+      box-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+      transform-origin: center;
+    }
+    header .weave-banner-wrap .t1 { width: 100%; height: 2px; top: 30%; left: 0; animation: weave1 2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    header .weave-banner-wrap .t2 { width: 2px; height: 100%; top: 0; left: 70%; animation: weave2 2.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite; }
+    header .weave-banner-wrap .t3 { width: 100%; height: 2px; bottom: 30%; left: 0; animation: weave3 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+    header .weave-banner-wrap .t4 { width: 2px; height: 100%; top: 0; left: 30%; animation: weave4 2.6s cubic-bezier(0.36, 0, 0.66, -0.56) infinite; }
+
+    @keyframes nodePulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.4); }
+    }
+    @keyframes weave1 {
+      0%, 100% { transform: translateY(0) rotateX(0deg) rotateZ(0deg); opacity: 0.8; }
+      50% { transform: translateY(40px) rotateX(60deg) rotateZ(20deg); opacity: 1; }
+    }
+    @keyframes weave2 {
+      0%, 100% { transform: translateX(0) rotateY(0deg) rotateZ(0deg); opacity: 0.8; }
+      50% { transform: translateX(-40px) rotateY(60deg) rotateZ(-20deg); opacity: 1; }
+    }
+    @keyframes weave3 {
+      0%, 100% { transform: translateY(0) rotateX(0deg) rotateZ(0deg); opacity: 0.8; }
+      50% { transform: translateY(-40px) rotateX(-60deg) rotateZ(15deg); opacity: 1; }
+    }
+    @keyframes weave4 {
+      0%, 100% { transform: translateX(0) rotateY(0deg) rotateZ(0deg); opacity: 0.8; }
+      50% { transform: translateX(40px) rotateY(-60deg) rotateZ(-15deg); opacity: 1; }
+    }
+
+    .wrap { max-width: 1100px; margin: 24px auto; padding: 0 16px 56px; }
+
+    /* MODERN KOD & TAKMA AD GİRİŞ KARTI */
+    .auth-shell {
+      max-width: 440px;
+      margin: 34px auto 24px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.86));
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 26px;
+      padding: 30px 28px 28px;
+      box-shadow: 0 24px 60px -16px rgba(15, 35, 59, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+    html[data-theme="dark"] .auth-shell {
+      background: linear-gradient(155deg, rgba(28, 16, 10, 0.94), rgba(18, 10, 6, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 65px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .auth-shell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), #f97316);
+    }
+
+    .auth-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .auth-lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .auth-shell h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+    .auth-sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .field-opt-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--muted);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .input-wrap input {
+      padding-left: 42px;
+    }
+
+    .code-input {
+      letter-spacing: 0.36em;
+      font-weight: 900;
+      font-size: 22px;
+      text-align: center;
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+      height: 54px;
+      font-variant-numeric: tabular-nums;
+      border-radius: 14px;
+    }
+    .code-input::placeholder {
+      letter-spacing: 0.25em;
+      font-weight: 600;
+      font-size: 17px;
+      opacity: 0.55;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      font: inherit;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+      background: var(--surface-solid);
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      height: 50px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin-top: 4px;
+    }
+
+    .auth-foot-note {
+      margin: 14px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    button, .link {
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 15px;
+      font: 600 14px "Segoe UI", -apple-system, Arial, sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button:active, .link:active { transform: scale(0.97); }
+
+    .primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 10px 24px -8px var(--accent);
+    }
+    .plain { background: var(--surface-solid); border: 1px solid var(--line); color: var(--text); }
+    .plain:hover { border-color: var(--accent); }
+    .danger-btn { background: rgba(220, 38, 38, 0.12); color: var(--danger); border: 1px solid rgba(220, 38, 38, 0.25); }
+
+    .msg-box { padding: 11px 13px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 14px; display: none; }
+    .msg-box.err { display: block; background: rgba(220, 38, 38, 0.12); color: #ef5350; border: 1px solid rgba(220, 38, 38, 0.3); }
+    .msg-box.ok { display: block; background: rgba(21, 128, 61, 0.14); color: #34d399; border: 1px solid rgba(21, 128, 61, 0.35); }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ok);
+      background: rgba(21, 128, 61, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .count { color: var(--muted); font-size: 13px; font-weight: 500; margin: 8px 0 14px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px -14px rgba(15, 35, 59, 0.12);
+      overflow: hidden;
+    }
+
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .name { font-size: 19.5px; font-weight: 750; letter-spacing: -0.01em; line-height: 1.25; }
+    .code-badge {
+      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* HEADER ALTINDA SENKRONİZE & AÇILIR ROTA BUTONU */
+    .header-route-bar {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-route-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border-radius: 13px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 750;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+    }
+    .header-route-toggle:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.75);
+    }
+    .header-route-toggle.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .header-route-toggle svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .header-route-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    /* ÇOK DURAKLI AÇILIR ROTA PLANLAYICI */
+    .route-planner-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 0 0 14px;
+      box-shadow: 0 12px 28px -14px rgba(15, 35, 59, 0.25);
+      animation: slideDownRoute 0.28s var(--motion-ease);
+    }
+    @keyframes slideDownRoute {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .route-planner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .route-planner-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+    .route-count-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .route-controls-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .route-controls-row select {
+      flex: 1;
+      min-width: 190px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+    }
+    .route-stops-list {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .route-stops-list:empty {
+      display: none;
+    }
+    .route-stop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .route-stop-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .route-stop-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .route-stop-name {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .route-stop-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .route-mini-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 8px;
+      min-height: 28px;
+    }
+    .route-footer-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .route-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+
+    .store-search-bar {
+      display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+      padding: 10px 14px; border: 1px solid var(--line);
+      border-radius: 14px; background: var(--surface-solid); box-shadow: 0 6px 20px -12px rgba(15,35,59,.18);
+    }
+    .store-search-bar .search-icon { color: var(--muted); font-size: 18px; line-height: 1; }
+    .store-search-bar input { flex: 1; min-width: 0; width: 100%; border: 0; outline: 0; box-shadow: none; background: transparent; padding: 5px 2px; font-size: 14px; }
+    .store-search-bar input:focus { box-shadow: none; background: transparent; }
+    .card-search-empty { max-width: 420px; margin: 18px auto; text-align: center; }
+    .meta { font-size: 13px; color: var(--muted); margin: 6px 0 10px; }
+    .address { font-size: 13px; color: var(--muted); min-height: 22px; margin-bottom: 14px; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+    .actions > * { flex: 1; min-height: 44px; padding: 10px 12px; font-size: 13px; border-radius: 10px; }
+
+    .google { background: rgba(2, 132, 199, 0.13); color: #0284c7; }
+    .yandex { background: rgba(220, 38, 38, 0.12); color: #dc2626; }
+    .call { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
+    .map-icon-btn { padding-top: 7px; padding-bottom: 7px; }
+    .map-icon-btn svg { width: 32px; height: 43px; display: block; flex-shrink: 0; }
+    .map-icon-btn img { width: 36px; height: 36px; display: block; flex-shrink: 0; border-radius: 8px; object-fit: contain; overflow: visible; }
+    html[data-theme="dark"] .google { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    html[data-theme="dark"] .yandex { background: rgba(248, 113, 113, 0.15); color: #f87171; }
+    html[data-theme="dark"] .call { background: rgba(45, 212, 191, 0.16); color: #2dd4bf; }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.14), rgba(6, 12, 22, 0.64));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 90;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .admin-drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      height: calc(100vh - 24px);
+      width: min(880px, calc(100vw - 24px));
+      background: linear-gradient(155deg, rgba(16, 28, 46, 0.92) 0%, rgba(11, 20, 34, 0.96) 100%);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 26px;
+      box-shadow: -24px 12px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    html[data-theme="light"] .admin-drawer {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 245, 252, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: -22px 12px 54px rgba(15, 35, 59, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      color: var(--text);
+    }
+    .admin-drawer.open { display: flex; }
+
+    .drawer-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    html[data-theme="light"] .drawer-header {
+      border-bottom-color: rgba(15, 35, 59, 0.09);
+    }
+
+    .drawer-body {
+      padding: 18px 22px 36px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .account-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 18px;
+    }
+    html[data-theme="light"] .account-box {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: var(--line);
+    }
+    .account-box h3 { margin: 0 0 6px; font-size: 16px; }
+    .account-meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin: 0 0 18px;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .tab-pane[hidden] { display: none; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .kpi-num { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .formgrid .wide { grid-column: 1 / -1; }
+
+    .add-code-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .add-code-bar input {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .list-box {
+      max-height: 340px;
+      overflow: auto;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 4px 14px;
+      background: var(--surface-2);
+    }
+    .row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .row-item:last-child { border-bottom: none; }
+
+    .status-dot {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .status-active { background: rgba(16, 185, 129, 0.16); color: #10b981; }
+    .status-passive { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
+    .status-blocked { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
+    .status-online { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 6px 0; }
+    .check-row input[type="checkbox"] { width: auto; }
+
+    .call-picker-backdrop, .confirm-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 17, 28, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 210;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .call-picker-backdrop.open, .confirm-backdrop.open { display: flex; }
+    .call-picker-card, .confirm-card {
+      width: min(440px, 100%);
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .call-picker-card { text-align: center; }
+    .call-picker-card h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+    .call-picker-sub { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+    .call-choice-list { display: flex; flex-direction: column; gap: 10px; }
+    .call-choice-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .call-choice-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .call-choice-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); font-weight: 800; }
+    .phone-diff-digit { color: #ef4444; font-size: 1.18em; font-weight: 900; letter-spacing: 0.02em; }
+    .call-choice-num { font-size: 16px; font-weight: 800; color: var(--text); }
+    .call-cancel-btn { margin-top: 12px; width: 100%; }
+    .confirm-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .confirm-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    small.note { display: block; color: var(--muted); margin-top: 16px; }
+
+    @media (max-width: 560px) {
+      header h1 { font-size: 22px; }
+      .formgrid { grid-template-columns: 1fr; }
+      .formgrid .wide { grid-column: auto; }
+      .auth-shell { margin: 24px 14px; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb" aria-hidden="true"></div>
+  <div class="app-layer">
+    <header>
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-icon-badge" id="headerIcon">
+            <svg class="refik-logo-trace" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="512" height="512" rx="95" fill="#000"/>
+              <path class="logo-trace-path logo-t1" pathLength="360" d="M106 382 V128 H228 C286 128 318 158 318 202 C318 242 290 268 244 276 L326 382 H262 L192 284 H158 V382 Z"/>
+              <path class="logo-trace-path logo-t2" pathLength="360" d="M158 172 V242 H222 C252 242 268 228 268 207 C268 186 252 172 222 172 Z"/>
+              <path class="logo-trace-path logo-t3" pathLength="360" d="M174 225 L316 165 L253 286 L239 243 Z"/>
+              <path class="logo-trace-path logo-t4" pathLength="360" d="M75 510 C25 425 105 356 190 320 C235 300 250 270 253 245"/>
+              <path class="logo-trace-path logo-t5" pathLength="360" stroke-dasharray="24 22" d="M125 510 C75 420 150 365 207 332"/>
+              <path class="logo-trace-path logo-t6" pathLength="360" d="M405 58 C362 58 342 91 342 124 C342 162 405 215 405 215 C405 215 468 162 468 124 C468 91 448 58 405 58Z"/>
+              <circle class="logo-trace-path logo-t7" pathLength="360" cx="405" cy="122" r="25"/>
+              <ellipse class="logo-trace-path logo-t8" pathLength="360" cx="405" cy="225" rx="44" ry="13"/>
+              <path class="logo-trace-path logo-t9" pathLength="360" d="M405 239 C450 265 450 293 408 318"/>
+            </svg>
+          </div>
+          <div class="brand" id="brandText">REFİK WEBMAP</div>
+        </div>
+
+        <div class="header-controls">
+          <label
+            for="themeToggle"
+            class="themeToggle st-sunMoonThemeToggleBtn"
+            title="Gece / Gündüz Modu"
+            aria-label="Gece ve gündüz modunu değiştir"
+          >
+            <input type="checkbox" id="themeToggle" class="themeToggleInput" />
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" stroke="none">
+              <mask id="moon-mask">
+                <rect x="0" y="0" width="20" height="20" fill="white"></rect>
+                <circle cx="11" cy="3" r="8" fill="black"></circle>
+              </mask>
+              <circle class="sunMoon" cx="10" cy="10" r="8" mask="url(#moon-mask)"></circle>
+              <g>
+                <circle class="sunRay sunRay1" cx="18" cy="10" r="1.5"></circle>
+                <circle class="sunRay sunRay2" cx="14" cy="16.928" r="1.5"></circle>
+                <circle class="sunRay sunRay3" cx="6" cy="16.928" r="1.5"></circle>
+                <circle class="sunRay sunRay4" cx="2" cy="10" r="1.5"></circle>
+                <circle class="sunRay sunRay5" cx="6" cy="3.1718" r="1.5"></circle>
+                <circle class="sunRay sunRay6" cx="14" cy="3.1718" r="1.5"></circle>
+              </g>
+            </svg>
+          </label>
+
+          <button class="hamburger-btn" id="mainMenuToggle" type="button" title="Menü" aria-label="Menüyü aç">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <h1 id="pageTitle">FİLE Market Şube Rehberi</h1>
+      <p id="pageSubtitle">İstanbul Avrupa Yakası mağaza arama ve yönlendirme rehberi</p>
+      <div class="header-route-bar" id="headerRouteBar" hidden>
+        <button
+          type="button"
+          id="refreshSyncBtn"
+          class="header-sync-btn"
+          title="Senkronize Et"
+          aria-label="Verileri senkronize et"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
+
+        <button class="header-route-toggle" id="toggleRouteDrawerBtn" type="button" aria-expanded="false" aria-controls="routePlannerBox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="5" cy="19" r="2.2"></circle>
+            <path d="M5 16.8V13c0-1.7 1.3-3 3-3h4c1.7 0 3-1.3 3-3V5"></path>
+            <polyline points="12 7 15 4 18 7"></polyline>
+            <path d="M15 11l3 3-3 3"></path>
+          </svg>
+          <span>Rota Planlayıcı</span>
+          <span class="header-route-badge" id="headerRouteBadge">0 durak</span>
+        </button>
+      </div>
+      <div class="announcement-bar" id="announcementBar"></div>
+      <div class="weave-banner-wrap" aria-hidden="true">
+        <div class="loader">
+          <div class="node"></div>
+          <div class="thread t1"></div>
+          <div class="thread t2"></div>
+          <div class="thread t3"></div>
+          <div class="thread t4"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MODERN KOD & İSİM GİRİŞ EKRANI -->
+    <section class="auth-shell" id="authScreen">
+      <div class="auth-top-row">
+        <span class="auth-badge">ERİŞİM DOĞRULAMA</span>
+        <span class="auth-lock-pill">🔒 Tek Seferlik Giriş</span>
+      </div>
+      <h2>Rehbere Giriş Yap</h2>
+      <p class="auth-sub">Size verilen 6 haneli erişim kodunu girin. İsterseniz üstteki alana adınızı yazabilirsiniz; bir kez giriş yaptıktan sonra cihazınız sizi hatırlar.</p>
+
+      <div class="msg-box" id="authMsg"></div>
+
+      <form id="codeLoginForm" novalidate>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="nicknameInput">İsim / Takma Ad</label>
+            <span class="field-opt-tag">İsteğe bağlı</span>
+          </div>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5"></path>
+            </svg>
+            <input id="nicknameInput" type="text" maxlength="40" placeholder="Adınızı yazın (örn. Ahmet)" autocomplete="name">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="accessCodeInput">6 Haneli Erişim Kodu</label>
+            <span class="field-opt-tag">Zorunlu</span>
+          </div>
+          <input
+            id="accessCodeInput"
+            class="code-input"
+            type="tel"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="6"
+            placeholder="000000"
+            autocomplete="one-time-code"
+            required
+          >
+        </div>
+
+        <button class="primary auth-submit-btn" type="submit">Siteye Giriş Yap →</button>
+        <p class="auth-foot-note">Oturum açık kaldığı sürece uygulamayı kapatıp açsanız bile tekrar kod istenmez.</p>
+      </form>
+    </section>
+
+    <!-- ANA REHBER EKRANI -->
+    <main class="wrap" id="mainWorkspace" hidden>
+      <div class="toolbar" style="margin-bottom:10px;align-items:center;justify-content:space-between">
+        <div id="liveUsersBar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)"></div>
+      </div>
+      <section class="route-planner-box" id="routePlannerBox" aria-label="Çok duraklı rota planlayıcı" hidden>
+        <div class="route-planner-head">
+          <div class="route-planner-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="5" cy="19" r="2.2"></circle>
+              <path d="M5 16.8V13c0-1.7 1.3-3 3-3h4c1.7 0 3-1.3 3-3V5"></path>
+              <polyline points="12 7 15 4 18 7"></polyline>
+            </svg>
+            <span>Sıralı Rota Planlayıcı</span>
+            <span class="route-count-pill" id="routeStopCount">0 durak</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="route-hint">Konumundan başlayarak seçtiğin sırayla Google Haritalar'a aktarır</span>
+            <button class="plain route-mini-btn" type="button" id="closeRouteBoxBtn" title="Rota penceresini kapat">✕ Kapat</button>
+          </div>
+        </div>
+        <div class="route-controls-row">
+          <select id="routeStoreSelect" aria-label="Durak olarak eklenecek mağaza"></select>
+          <button class="plain" type="button" id="routeAddBtn">+ Durağa Ekle</button>
+        </div>
+        <ol class="route-stops-list" id="routeStopsList"></ol>
+        <div class="route-footer-actions" id="routeFooterActions" hidden>
+          <button class="primary" type="button" id="routeStartGmapsBtn" style="flex:1;min-width:200px">Google Haritalar'da Rotayı Başlat →</button>
+          <button class="danger-btn" type="button" id="routeClearBtn">Rotayı Temizle</button>
+        </div>
+      </section>
+
+      <div class="store-search-bar" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="storeSearchInput" type="search" placeholder="Mağaza adı, F kodu, telefon veya adres ara..." aria-label="Mağaza ara" autocomplete="off">
+      </div>
+      <div class="count" id="count"></div>
+      <section class="cards" id="cards"></section>
+
+      <small class="note">
+        Harita bağlantıları ilgili mağaza adını haritada aratır; otomatik navigasyon başlatmaz. Adresler henüz tek tek doğrulanmadığı için sonuçları harita üzerinde kontrol edin.
+      </small>
+    </main>
+  </div>
+
+  <!-- MENÜ & YÖNETİCİ ÇEKMECESİ -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="admin-drawer" id="menuDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 style="margin:0;font-size:19px">Refik Webmap Menü</h2>
+        <p style="margin:2px 0 0;color:var(--muted);font-size:12.5px" id="drawerSubtitle">Oturum ve rehber ayarları</p>
+      </div>
+      <button class="plain" id="closeDrawerBtn" type="button" aria-label="Menüyü kapat">✕ Kapat</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="account-box" id="sessionInfoBox">
+        <h3 id="sessionTitle">Oturum Durumu</h3>
+        <div class="account-meta" id="sessionMetaText">Henüz giriş yapılmadı.</div>
+        <div id="sessionActions" style="display:flex;gap:8px;flex-wrap:wrap" hidden>
+          <button class="plain" type="button" id="logoutBtn">Kod Oturumunu Kapat</button>
+        </div>
+      </div>
+
+      <div id="adminPanelRoot" hidden>
+        <div class="kpi-grid" id="adminKpiGrid"></div>
+
+        <div class="tabs">
+          <button class="plain tab-btn active" type="button" data-tab="tabCodes">Kod & Çevrimiçi Takip</button>
+          <button class="plain tab-btn" type="button" data-tab="tabStores">Mağazalar</button>
+          <button class="plain tab-btn" type="button" data-tab="tabSettings">Site Ayarları</button>
+        </div>
+
+        <div class="tab-pane" id="tabCodes">
+          <h3>Erişim Kodları & Çevrimiçi Takibi</h3>
+          <p class="account-meta">Yönetici kodunuz (114144) ve kullanıcı kodları. Buradan yeni 6 haneli kullanıcı kodu ekleyebilir, isimleri ve çevrimiçi durumları takip edebilirsiniz.</p>
+
+          <form class="add-code-bar" id="addCodeForm">
+            <input id="newCodeInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Yeni 6 haneli kod (örn. 100016)" required>
+            <input id="newCodeNickInput" type="text" maxlength="40" placeholder="İsim / Etiket (isteğe bağlı)">
+            <button class="primary" type="submit">+ Kod Ekle</button>
+          </form>
+
+          <div class="list-box" id="codeTrackerList"></div>
+        </div>
+
+        <div class="tab-pane" id="tabStores" hidden>
+          <h3>Mağaza Ekle / Düzenle</h3>
+          <form id="storeForm">
+            <div class="formgrid">
+              <div class="field" style="margin-bottom:0">
+                <label for="code">Mağaza Kodu</label>
+                <input id="code" placeholder="örn. F127 (boş bırakılabilir)">
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="name">Mağaza Adı</label>
+                <input id="name" placeholder="örn. İstwest" required>
+              </div>
+              <div class="field wide" style="margin-bottom:0">
+                <label for="location">Mağaza Koordinatı (Enlem, Boylam)</label>
+                <input id="location" placeholder="örn. 40.974601,28.662735">
+                <div id="coordPreview" style="font-size:12px;color:var(--accent);margin-top:5px;min-height:18px"></div>
+              </div>
+              <div class="field wide" style="margin-bottom:0">
+                <label for="address">Açık Adres (isteğe bağlı)</label>
+                <input id="address" placeholder="Açık adres bilgisini buraya yazabilirsiniz">
+              </div>
+            </div>
+            <p style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="primary" type="submit">Mağazayı Kaydet</button>
+              <button class="plain" type="button" id="cancelStoreEdit">Temizle</button>
+            </p>
+          </form>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button class="plain" id="exportStoresBtn" type="button">JSON Yedeği İndir</button>
+            <label class="plain" for="importStoresFile">Yedek İçe Aktar</label>
+            <input id="importStoresFile" type="file" accept="application/json" hidden>
+            <button class="danger-btn" id="resetStoresDefaultBtn" type="button">Varsayılan Listeye Dön</button>
+          </div>
+
+          <div class="list-box" id="adminStoreList"></div>
+        </div>
+
+        <div class="tab-pane" id="tabSettings" hidden>
+          <h3>Site Başlığı, Duyuru ve Özellik Ayarları</h3>
+          <form id="siteSettingsForm">
+            <div class="formgrid">
+              <div class="field" style="margin-bottom:0">
+                <label for="cfgBrand">Üst Marka Adı</label>
+                <input id="cfgBrand" required>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="cfgTitle">Ana Başlık</label>
+                <input id="cfgTitle" required>
+              </div>
+              <div class="field wide" style="margin-bottom:0">
+                <label for="cfgSubtitle">Alt Başlık</label>
+                <input id="cfgSubtitle">
+              </div>
+              <div class="field wide" style="margin-bottom:0">
+                <label for="cfgAnnouncement">Duyuru Metni</label>
+                <input id="cfgAnnouncement" placeholder="Kullanıcılara gösterilecek duyuru...">
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="cfgPhone1">1. Hat Ön Eki</label>
+                <input id="cfgPhone1" placeholder="08502539">
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="cfgPhone2">2. Hat Ön Eki</label>
+                <input id="cfgPhone2" placeholder="08502549">
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <label class="check-row"><input type="checkbox" id="cfgPlugAnnouncement"> Duyuru bandını göster</label>
+              <label class="check-row"><input type="checkbox" id="cfgPlugCounter"> Mağaza sayacını göster</label>
+              <label class="check-row"><input type="checkbox" id="cfgPlugMaps"> Harita yönlendirme butonlarını aktif tut</label>
+              <label class="check-row"><input type="checkbox" id="cfgPlugCall"> Telefon arama butonunu aktif tut</label>
+            </div>
+
+            <p style="margin-top:14px">
+              <button class="primary" type="submit">Ayarları Kaydet</button>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ARAMA HATTI SEÇİMİ -->
+  <div class="call-picker-backdrop" id="callPickerModal" role="dialog" aria-modal="true">
+    <div class="call-picker-card">
+      <h3 id="callPickerTitle">Mağazayı Ara</h3>
+      <p class="call-picker-sub" id="callPickerStoreInfo">Aramak için bir numara seçin:</p>
+      <div class="call-choice-list">
+        <a class="call-choice-btn" id="callOptionPrimary" href="#">
+          <span class="call-choice-tag">1. Hat Seçeneği</span>
+          <span class="call-choice-num" id="callOptionPrimaryNum"></span>
+        </a>
+        <a class="call-choice-btn" id="callOptionSecondary" href="#">
+          <span class="call-choice-tag">2. Hat Seçeneği</span>
+          <span class="call-choice-num" id="callOptionSecondaryNum"></span>
+        </a>
+      </div>
+      <button class="plain call-cancel-btn" type="button" id="callPickerCloseBtn">Vazgeç</button>
+    </div>
+  </div>
+
+  <!-- ONAY MODALI -->
+  <div class="confirm-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="confirm-card">
+      <h3 id="confirmTitle">İşlem Onayı</h3>
+      <p id="confirmMessage">Bu işlemi onaylıyor musunuz?</p>
+      <div class="confirm-actions">
+        <button class="plain" type="button" id="confirmCancelBtn">İptal</button>
+        <button class="primary" type="button" id="confirmOkBtn">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_STORES = [{"code": "F079", "name": "AVLU AVM", "location": "41.18373000000000,28.73500500000000", "address": "Arnavutköy, Merkez Mah. Eski Edirne Asfaltı Cad. No:1405/58"}, {"code": "F085", "name": "BANU EVLERİ", "location": "41.07559500000000,28.70850100000000", "address": "Avcılar, Tahtakale Mah. Yahya Kemal Beyatlı Cad. 1 B-J / 0"}, {"code": "F002", "name": "BİZİMEVLER", "location": "41.05939400000000,28.71129200000000", "address": "Avcılar, Tahtakale Mh.Ispartakule Blv. 2j,2k,2r"}, {"code": "F190", "name": "CAMİ SOKAK", "location": "40.98067700000000,28.72064900000000", "address": "Avcılar, Merkez Mahallesi Merkez Cami Sokak B Blok 19/A"}, {"code": "F048", "name": "GÖL PANORAMA", "location": "41.05515300000000,28.68951000000000", "address": "Avcılar, Yeşilkent Mh. Bahçeşehir Yan Yol 18/4c"}, {"code": "F225", "name": "REFORM LİFE", "location": "40.99754740000000,28.71346700000000", "address": "Avcılar, Üniversite Mah.Uran Caddesi N:48/3a,48/3b,48/3c,48/3d,48/3e 48"}, {"code": "F114", "name": "REŞİTPAŞA", "location": "40.98059500000000,28.70913700000000", "address": "Avcılar, Ambarlı Mahallesi Reşitpaşa Caddesi No: 127/1c"}, {"code": "F161", "name": "CORE LİVİNG", "location": "41.05728100000000,28.81721900000000", "address": "Bağcılar, Mahmutbey Mahallesi Dilmenler Caddesi Core Living B Blok 31d-H"}, {"code": "F103", "name": "DOĞANBEY", "location": "41.02891600000000,28.87232400000000", "address": "Bağcılar, Merkez Mh. Doğanbey Cad. Panorama Evleri Sitesi No:24a"}, {"code": "F015", "name": "GÖZTEPE", "location": "41.05916700000000,28.83587900000000", "address": "Bağcılar, Göztepe Mah. Karanfil Sokak Orhan Dökümcü İş Merkezi 63/1-A"}, {"code": "F066", "name": "PALMİYE PARK", "location": "41.03087500000000,28.83185100000000", "address": "Bağcılar, Hürriyet Mah. Cumhuriyet Cad. 19d"}, {"code": "F127", "name": "İSTWEST", "location": "41.01016700000000,28.81591700000000", "address": "Bahçelievler, Yenibosna Merkez Mah. Değirmenbahçe Cad. Istwest Sit. B Apt. 17bm/Bn/Bo"}, {"code": "F134", "name": "3 İSTANBUL", "location": "41.12569000000000,28.78749800000000", "address": "Başakşehir, Başakşehir Mah. Gazi Mustafa Kemal Bulvarı 7-A-F"}, {"code": "F013", "name": "5. ETAP", "location": "41.10512300000000,28.80456500000000", "address": "Başakşehir, Başak Mah. 5. Etap Yeşil Vadi Cad. Ahşap Çarşı 2"}, {"code": "F018", "name": "BULVAR", "location": "41.09557400000000,28.77107300000000", "address": "Başakşehir, Başakşehir Mah. İshakpaşa Sk. Bulvar İstanbul Evleri F-1 D: 5"}, {"code": "F142", "name": "BUTİK", "location": "41.09457000000000,28.67170700000000", "address": "Başakşehir, Bahçeşehir 1. Kısım Mahallesi 2801. Sokak D Blok Apt 23d/C-H"}, {"code": "F067", "name": "FLORA", "location": "41.09137600000000,28.64648100000000", "address": "Başakşehir, Bahçeşehir 2. Kısım Mah. Mercedes Bulvarı Flora A Blok No:28 / 15"}, {"code": "F007", "name": "MAVERA", "location": "41.10663000000000,28.78763000000000", "address": "Başakşehir, Başakşehir Mah. Mehmet Akif Ersoy Cad. Mavera Başakşehir Sit 18/H8"}, {"code": "F348", "name": "OSB İKİTELLİ", "location": "41.10193960000000,28.79398220000000", "address": "Başakşehir, İkitelli Osb Mah. Enkoop Cad. Dış Kapı 2"}, {"code": "F054", "name": "PARK MAVERA", "location": "41.12290500000000,28.77222300000000", "address": "Başakşehir, Kayabaşı Mah. Gazi Yaşargil Cad. Park Mavera 2 T3 Blok No:2a D:1"}, {"code": "F251", "name": "REFERANS", "location": "41.10995300000000,28.80390000000000", "address": "Başakşehir, Başak Mah.Yeşivadi Cad.Referansbaşakşehirvadi C Blk 1.Bodrum 8"}, {"code": "F091", "name": "STRADA", "location": "41.07397800000000,28.65860400000000", "address": "Başakşehir, Bahçeşehir 2. Kısım Mah. Esenkent Bahçeşehiryolu Cad. Strada A3blk 108c"}, {"code": "F047", "name": "VADİTEPE", "location": "41.07553100000000,28.69519000000000", "address": "Başakşehir, Bahçeşehir 1. Kısım Mh. Sakarya Cd. Vaditepe 3. Blg T03 Blk. 36a"}, {"code": "F141", "name": "VEYSEL KARANİ", "location": "41.12291700000000,28.77930600000000", "address": "Başakşehir, Kayabaşı Mah. Veysel Karani Cad. Park Mavera 3 Sit. A1 Blok 7ap-7ar"}, {"code": "F258", "name": "YUVAM BAŞAKŞEHİR", "location": "41.06469000000000,28.67293000000000", "address": "Başakşehir, Bahçeşehir 2.Kısım Mah,Pazartürk Cad.Yuvam Başakşehir Sit. A1Blk No42"}, {"code": "F095", "name": "ALTINTEPSİ", "location": "41.03690400000000,28.89823500000000", "address": "Bayrampaşa, Altıntepsi Mah. Akpınar Cad. C Blok No:60a"}, {"code": "F212", "name": "KİPTAŞ", "location": "41.04574548000000,28.90287414000000", "address": "Bayrampaşa, İsmet Paşa Mahallesi Tuna Caddesi No:59 A İç K.No 11"}, {"code": "F231", "name": "ACARKENT", "location": "41.11651000000000,29.13938500000000", "address": "Beykoz, Acarlar Mah. 6.Cad. 28/1b-5ve6"}, {"code": "F029", "name": "AHENK", "location": "40.98747700000000,28.62547600000000", "address": "Beylikdüzü, Adnan Kahveci Mahallesi İnönü Caddesi No:73/1-3"}, {"code": "F090", "name": "AZUR MARMARA", "location": "40.97836110000000,28.65583330000000", "address": "Beylikdüzü, Kavaklı Mah. Sokullu Cad. Sit. B1-C1-C2 Blok Apt. 18/1/44"}, {"code": "F049", "name": "BARIŞ MAHALLESİ", "location": "41.00423500000000,28.65359700000000", "address": "Beylikdüzü, Barış Mah. Samsun Cad. 14/1"}, {"code": "F168", "name": "BRAND", "location": "41.01247880000000,28.64655010000000", "address": "Beylikdüzü, Büyükşehir Mahallesi Beylikdüzü Caddesi Brand İstanbul Park No:5/1a"}, {"code": "F250", "name": "EROĞLU", "location": "41.01251500000000,28.63663200000000", "address": "Beylikdüzü, Cumhuriyet Mahallesi, Okur Sokak, Dış / İç Kapı No 2b/29"}, {"code": "F159", "name": "GÜRPINAR", "location": "40.99216800000000,28.60496200000000", "address": "Beylikdüzü, Gürpinar Mh. Sohbet Sk. No:14a-14b-14c-14d-14e-14f 14g-14h"}, {"code": "F230", "name": "IHLAMUR", "location": "40.99660900000000,28.63268700000000", "address": "Beylikdüzü, Adnan Kahveci Mah. Ihlamur Cad. A Blok No:28a,28b,28c D Blok 28e,28f,28"}, {"code": "F191", "name": "KAVAKLI", "location": "40.98217300000000,28.65773000000000", "address": "Beylikdüzü, Kavaklı Mah.Yeşilyurt Cad.No:19c,19d Mehmet Akif Ersoy Cad. 24a24b24c"}, {"code": "F086", "name": "LİV", "location": "40.98293700000000,28.68191300000000", "address": "Beylikdüzü, Yakuplu Mah. Barbaros Cad. 57/504"}, {"code": "F328", "name": "MARİNA", "location": "40.97400000000000,28.66173000000000", "address": "Beylikdüzü, Marmara Mh. Hürriyet Bulvarı 120"}, {"code": "F329", "name": "OKUL", "location": "40.99682000000000,28.61814300000000", "address": "Beylikdüzü, Adnan Kahveci Mh. Kazım Karabekir 10"}, {"code": "F012", "name": "PARK TERAS", "location": "41.00308500000000,28.63765900000000", "address": "Beylikdüzü, Büyükşehir Mahallesi. Atatürk Blv.Dükkan No:12 20/1"}, {"code": "F129", "name": "VİRA", "location": "40.99004900000000,28.64756700000000", "address": "Beylikdüzü, Barış Mah. Eğitim Vadisi Bulvarı A1 Apt 9/2-3-4-5"}, {"code": "F041", "name": "YAKUPLU", "location": "41.00063700000000,28.67004500000000", "address": "Beylikdüzü, Yakuplu Mah. Yakuplu Cad. 31/3"}, {"code": "F011", "name": "YAVUZ SULTAN SELİM", "location": "41.00691200000000,28.62552600000000", "address": "Beylikdüzü, Adnan Kahveci Mh.Yavuz Sultan Selim Bulvarı 4 C / 57"}, {"code": "F100", "name": "ZİGANA", "location": "40.99317000000000,28.62742300000000", "address": "Beylikdüzü, Adnan Kahveci Mah. Şişhane Cd. A2 Blk Apt. 3/4/17"}, {"code": "F031", "name": "KUBA CAMİ", "location": "41.01770400000000,28.59408700000000", "address": "Büyükçekmece, Fatih Mah. Vehbi Koç Cad. Kuba Cami Altı 5"}, {"code": "F130", "name": "AKÇABURGAZ", "location": "41.06587600000000,28.62175200000000", "address": "Esenyurt, Akçaburgaz Mah. Hadimköy Yolu Cad. 100a/7"}, {"code": "F115", "name": "ARDIÇLI", "location": "41.04428000000000,28.67679500000000", "address": "Esenyurt, Ardıçlı Mah. 824. Sokak Meydan Ardıçlı Sitesi F1 Blok Aprt. 1-3oa"}, {"code": "F027", "name": "DOĞAN ARASLI", "location": "41.02128600000000,28.68718000000000", "address": "Esenyurt, Zafer Mah. Doğan Araslı Blv. Ateşoğlu İş Mrkz 83"}, {"code": "F008", "name": "FLY GARDEN", "location": "41.02212600000000,28.66068800000000", "address": "Esenyurt, Yeşilkent Mahallesi 1882 Sokak Fly Garden Residence 42"}, {"code": "F128", "name": "NLOGO", "location": "41.03135500000000,28.68518900000000", "address": "Esenyurt, Sultaniye Mah. 350. Sokak Nlogo Sitesi No:6d 260"}, {"code": "F004", "name": "NTOWN", "location": "41.01670900000000,28.67307500000000", "address": "Esenyurt, Talatpaşa Mahallesi 1069. Sokak D Blok 24-A"}, {"code": "F107", "name": "PARKWAY", "location": "41.06231500000000,28.67958821000000", "address": "Esenyurt, Aşık Veysel Mahallesi Süleyman Demirel Caddesi No:36-/4-5"}, {"code": "F144", "name": "PİRİ REİS", "location": "41.01991427000000,28.65442514000000", "address": "Esenyurt, Piri Reis Mah. Nazim Hikmet Bl. Ems 211 Park Plus Sitesi A Blok 50a"}, {"code": "F123", "name": "PREMİUM", "location": "41.00741700000000,28.68155600000000", "address": "Esenyurt, Zafer Mah Adile Naşit Bulvarı Babacan Premium Sitesi C Blok No:60a-60b"}, {"code": "F006", "name": "ALİBEYKÖY", "location": "41.07609000000000,28.94374700000000", "address": "Eyüpsultan, Alibeyköy Mahallesi Vardar Bulvarı Haliç Rezidans C Blok No: 28/D"}, {"code": "F052", "name": "EYÜP PARK", "location": "41.08044200000000,28.92719400000000", "address": "Eyüpsultan, Akşemsettin Mah.M.Kemal Bulv. Eyüp Park Avm D Blk. Apt 8"}, {"code": "F234", "name": "YEŞİLPINAR", "location": "41.07395300000000,28.92033600000000", "address": "Eyüpsultan, Yeşilpınar Mah. Gençlik Sok. No:1D-E-F-"}, {"code": "F003", "name": "AVRUPA KONUTLARI", "location": "41.08688700000000,28.90828700000000", "address": "Gaziosmanpaşa, Mevlana Mahallesi Hekimsuyu Cad. D Blok 118 A/1"}, {"code": "F208", "name": "KÜÇÜKKÖY", "location": "41.06829800000000,28.90775700000000", "address": "Gaziosmanpaşa, Şemsipaşa Mah. Küçükköy Cad. 157"}, {"code": "F025", "name": "UĞUR MUMCU", "location": "40.93133700000000,29.21407000000000", "address": "Kartal, Uğur Mumcu Mah. Şeyh Şamil Cad. No:13"}, {"code": "F125", "name": "ATAKENT", "location": "41.05838700000000,28.78022200000000", "address": "Küçükçekmece, Atakent Mah. Manolya Çıkmazı Sk. 1a"}, {"code": "F113", "name": "GÖL PLUS", "location": "40.99718400000000,28.76558000000000", "address": "Küçükçekmece, Fatih Mahallesi Meltem Sokak 1-3-5-7-9a"}, {"code": "F088", "name": "HALKALI", "location": "41.03696600000000,28.78262700000000", "address": "Küçükçekmece, Atakent Mah. 242. Sok. Bulvar Atakent Sitesi 16a-B-C"}, {"code": "F017", "name": "METROPARK", "location": "41.05843900000000,28.79819300000000", "address": "Küçükçekmece, Mehmet Akif Mahallesi Güner Sokak Metropark Sitesi 2"}, {"code": "F033", "name": "MADEN", "location": "41.18947200000000,29.04777800000000", "address": "Sarıyer, Zekeriyaköy Mahallesi Kandilci Sokak No:17"}, {"code": "F058", "name": "ZEKERİYAKÖY", "location": "41.21792000000000,29.03247900000000", "address": "Sarıyer, Zekeriyaköy Mah. 1. Cad. 42"}, {"code": "", "name": "İÇERENKÖY", "location": "40.97715300000000,29.11902000000000", "address": "Ataşehir, İçerenköy Mah. Karslı Ahmet Cad. No:24"}, {"code": "", "name": "KÜÇÜKBAKKALKÖY", "location": "40.98306400000000,29.12466600000000", "address": "Ataşehir, Küçükbakkalköy Mah. Selvili Sok. No:4"}, {"code": "", "name": "TRENDİST", "location": "40.98870000000000,29.14339600000000", "address": "Ataşehir, Atatürk Mah. Ataşehir Bulvarı Trendist Ataşehir Sitesi B1 Blok"}, {"code": "F359", "name": "ALİVA34", "location": "41.05088900000000,28.84200000000000", "address": "Avcılar, Firuzköy Mah. Firuzköy Bulvarı No:136"}, {"code": "F369", "name": "TAVUKÇU CADDESİ", "location": "41.03829900000000,28.83492300000000", "address": "Bahçelievler, Çobançeşme Mah. Tavukçu Yolu Cad. No:32"}, {"code": "", "name": "ÖMÜR PLAZA", "location": "40.99869400000000,28.87347800000000", "address": "Bakırköy, Kartaltepe Mah. İncirli Cad. Ömür Plaza No:72"}, {"code": "", "name": "RAMS GARDEN", "location": "41.00992600000000,28.87838800000000", "address": "Bahçelievler, Haznedar Mah. Bağcılar Cad. Rams Garden Sitesi"}, {"code": "F317", "name": "HANIMELİ SOKAK", "location": "40.98938400000000,28.83880400000000", "address": "Başakşehir, Kayabaşı Mah. Hanımeli Sokak"}, {"code": "F057", "name": "MABEYN BEYLİKDÜZÜ", "location": "40.97859600000000,28.67070900000000", "address": "Beylikdüzü, Adnan Kahveci Mah. Mabeyn Konakları"}, {"code": "", "name": "EKİNOBA", "location": "41.01007700000000,28.54206800000000", "address": "Büyükçekmece, Ekinoba Mah. Mustafa Kemal Bulvarı"}, {"code": "", "name": "GÜZELCE", "location": "41.00694800000000,28.51541800000000", "address": "Büyükçekmece, Güzelce Mah. Turgut Özal Bulvarı"}, {"code": "", "name": "KAMİLOBA", "location": "41.03759400000000,28.43789300000000", "address": "Büyükçekmece, Kamiloba Mah. D-100 Karayolu Cad."}, {"code": "", "name": "LOTUS", "location": "40.99729300000000,28.53436600000000", "address": "Büyükçekmece, Mimaroba Mah. Mustafa Kemal Bulvarı Lotus"}, {"code": "", "name": "MİMAROBA", "location": "40.99953900000000,28.54416700000000", "address": "Büyükçekmece, Mimaroba Mah. Mustafa Kemal Bulvarı"}, {"code": "", "name": "FERHATPAŞA MAHALLESİ", "location": "41.13369900000000,28.46966300000000", "address": "Çatalca, Ferhatpaşa Mah. Gazi Mustafa Kemal Cad."}, {"code": "", "name": "ALEMDAĞ", "location": "41.04028100000000,29.23442800000000", "address": "Çekmeköy, Alemdağ Mah. Saray Cad."}, {"code": "", "name": "ÇAVUŞBAŞI", "location": "41.04808700000000,29.17724500000000", "address": "Çekmeköy, Çavuşbaşı Cad."}, {"code": "", "name": "HAMİDİYE", "location": "41.03062400000000,29.18610900000000", "address": "Çekmeköy, Hamidiye Mah. Ulubatlı Hasan Cad."}, {"code": "", "name": "TAŞDELEN", "location": "41.02738200000000,29.23408900000000", "address": "Çekmeköy, Taşdelen Mah. Turgut Özal Bulvarı"}, {"code": "", "name": "ULUBATLI", "location": "41.02210000000000,29.18620000000000", "address": "Çekmeköy, Hamidiye Mah. Ulubatlı Hasan Cad."}, {"code": "F019", "name": "BEYHILL", "location": "41.02164200000000,28.64481300000000", "address": "Beylikdüzü, Cumhuriyet Mah. Beyhill"}, {"code": "F186", "name": "AXIS AVM", "location": "41.03552400000000,28.92052400000000", "address": "Eyüpsultan, Topçular Mah. Osman Gazi Cad. Axis İstanbul AVM"}, {"code": "F172", "name": "BAŞDERE GÖKTÜRK", "location": "41.18290000000000,28.88953000000000", "address": "Eyüpsultan, Göktürk Merkez Mah. Başdere Sok."}, {"code": "F133", "name": "MERKEZ GÖKTÜRK", "location": "41.18574960000000,28.88076160000000", "address": "Eyüpsultan, Göktürk Merkez Mah. İstanbul Cad."}, {"code": "F021", "name": "SARIGÖL MAH.", "location": "41.05807800000000,28.92110500000000", "address": "Gaziosmanpaşa, Sarıgöl Mah. Ordu Cad."}, {"code": "", "name": "KOŞUYOLU", "location": "41.00611190000000,29.03797000000000", "address": "Kadıköy, Koşuyolu Mah. Muhittin Üstündağ Cad."}, {"code": "", "name": "KOZYATAĞI", "location": "40.97914500000000,29.09068400000000", "address": "Kadıköy, Kozyatağı Mah. Bayar Cad."}, {"code": "", "name": "VADİ KULE", "location": "40.90657000000000,29.17724200000000", "address": "Kağıthane, Hamidiye Mah. Anadolu Cad. Vadikule"}, {"code": "", "name": "ÇARŞI", "location": "40.92145600000000,29.13667100000000", "address": "Kartal, Kordonboyu Mah. Ankara Cad."}, {"code": "", "name": "CEVİZLİ", "location": "40.92380900000000,29.15142500000000", "address": "Kartal, Cevizli Mah. Tugay Yolu Cad."}, {"code": "", "name": "İDEALTEPE", "location": "40.93803800000000,29.12029100000000", "address": "Maltepe, İdealtepe Mah. Bağdat Cad."}, {"code": "", "name": "ADALET SOKAK", "location": "40.91170160000000,29.25209100000000", "address": "Pendik, Batı Mah. Adalet Sok."}, {"code": "", "name": "AYPORT KURTKÖY", "location": "40.92603900000000,29.31169500000000", "address": "Pendik, Yenişehir Mah. Osmanlı Bulvarı Ayport"}, {"code": "", "name": "ÇAMLIK", "location": "40.92717700000000,29.27854100000000", "address": "Pendik, Çamlık Mah. Semerkant Bulvarı"}, {"code": "", "name": "DNZ KURTKÖY", "location": "40.92503200000000,29.28869300000000", "address": "Pendik, Kurtköy Mah. Ankara Cad."}, {"code": "", "name": "HARMANDERE", "location": "40.93414400000000,29.32074300000000", "address": "Pendik, Harmandere Mah. Dedepaşa Cad."}, {"code": "", "name": "OPTİMUM", "location": "40.91797100000000,29.30265600000000", "address": "Ataşehir, Yenisahra Mah. İstiklal Cad. Optimum AVM"}, {"code": "", "name": "PORTEKİZ", "location": "40.93159080000000,29.30733690000000", "address": "Pendik, Yenişehir Mah. Portekiz Bulvarı"}, {"code": "", "name": "VELİBABA", "location": "40.89799000000000,29.25946500000000", "address": "Pendik, Velibaba Mah. Yakacık Cad."}, {"code": "", "name": "ASTON LİFE", "location": "40.98033900000000,29.23510000000000", "address": "Sancaktepe, Abdurrahmangazi Mah. Ebubekir Cad. Aston Life"}, {"code": "", "name": "AYDOS", "location": "40.96334900000000,29.23670100000000", "address": "Sancaktepe, Veysel Karani Mah. Aydos Cad."}, {"code": "", "name": "BARAJ YOLU", "location": "41.00830500000000,29.19749300000000", "address": "Sancaktepe, Meclis Mah. Baraj Yolu Cad."}, {"code": "", "name": "SARIGAZİ", "location": "41.00794400000000,29.21773900000000", "address": "Sancaktepe, İnönü Mah. Demokrasi Cad."}, {"code": "", "name": "KUMBABA", "location": "41.15554300000000,29.58931300000000", "address": "Şile, Kumbaba Mah. Üsküdar Cad."}, {"code": "", "name": "MİMAR SİNAN", "location": "41.09073300000000,28.24100000000000", "address": "Silivri, Mimarsinan Mah. İnönü Cad."}, {"code": "", "name": "VARNALI", "location": "41.08721800000000,28.24907800000000", "address": "Silivri, Alibey Mah. Varnalı Cad."}, {"code": "", "name": "YENİ MAHALLE", "location": "41.08130200000000,28.26034100000000", "address": "Silivri, Yeni Mah. Varnalı Cad."}, {"code": "", "name": "HASANPAŞA", "location": "40.97219666800000,29.25330000000000", "address": "Sultanbeyli, Hasanpaşa Mah. Fatih Bulvarı"}, {"code": "", "name": "UĞUR MUMCU MAH.", "location": "41.10672400000000,28.87165900000000", "address": "Sultangazi, Uğur Mumcu Mah. Atatürk Bulvarı"}, {"code": "", "name": "AYDINLI MAH.", "location": "40.86858700000000,29.32411900000000", "address": "Tuzla, Aydınlı Mah. Çamlıbelde Yolu"}, {"code": "", "name": "EVLİYA ÇELEBİ", "location": "40.83699074500000,29.30617000000000", "address": "Tuzla, Evliya Çelebi Mah. Hatboyu Cad."}, {"code": "", "name": "EVORA", "location": "40.85990600000000,29.29663600000000", "address": "Tuzla, Aydıntepe Mah. Evora İstanbul"}, {"code": "", "name": "İSTASYON", "location": "40.82454200000000,29.31051200000000", "address": "Tuzla, İstasyon Mah. Hatboyu Cad."}, {"code": "F316", "name": "SEFAKÖY", "location": "41.01367900000000,28.78805600000000", "address": "Küçükçekmece, Kartaltepe Mah. Halkalı Cad."}, {"code": "", "name": "EMİR SOKAK", "location": "41.00729200000000,29.13849000000000", "address": "ÜMRANİYE, EMİR SOKAK"}, {"code": "", "name": "FİNANSŞEHİR", "location": "41.00290000000000,29.11810000000000", "address": "ÜMRANİYE, FİNANSŞEHİR"}, {"code": "", "name": "LİMONLU CADDE", "location": "41.02548900000000,29.11108100000000", "address": "ÜMRANİYE, LİMONLU CADDE"}, {"code": "", "name": "ŞERİFALİ", "location": "41.00072000000000,29.13619000000000", "address": "ÜMRANİYE, ŞERİFALİ"}, {"code": "", "name": "ACIBADEM", "location": "41.00669000000000,29.04793500000000", "address": "ÜSKÜDAR, ACIBADEM"}, {"code": "", "name": "ATA 2", "location": "41.04976800000000,29.07691000000000", "address": "ÜSKÜDAR, ATA 2"}, {"code": "", "name": "BOSNA BULVARI", "location": "41.03965400000000,29.07882000000000", "address": "ÜSKÜDAR, BOSNA BULVARI"}, {"code": "", "name": "HASBAHÇE KONAKLARI", "location": "41.02180807000000,29.02548654000000", "address": "ÜSKÜDAR, HASBAHÇE KONAKLARI"}, {"code": "", "name": "MAHMUT SEVKET PASA", "location": "41.02421646000000,29.01150227000000", "address": "ÜSKÜDAR, MAHMUT SEVKET PASA"}, {"code": "", "name": "NAZENİN", "location": "41.05757800000000,29.07394600000000", "address": "ÜSKÜDAR, NAZENİN"}, {"code": "", "name": "VALİDEBAĞ", "location": "41.01458600000000,29.04045300000000", "address": "ÜSKÜDAR, VALİDEBAĞ"}, {"code": "F037", "name": "HAT BOYU", "location": "40.98556600000000,28.90230800000000", "address": "ZEYTİNBURNU, HAT BOYU"}, {"code": "F158", "name": "KOZA", "location": "", "address": "Adres bilgisi henüz doğrulanmadı"}, {"code": "F283", "name": "AHMET YESEVİ SOKAK", "location": "", "address": "Adres bilgisi henüz doğrulanmadı"}, {"code": "F438", "name": "MOSTER İKİTELLİ", "location": "41.09345600000000,28.79232900000000", "address": "Başakşehir, İkitelli"}, {"code": "F440", "name": "VALORY BAĞCILAR", "location": "41.02313200000000,28.81625800000000", "address": "Bağcılar, Valory (Açılış: Aralık-22)"}, {"code": "F448", "name": "GÜNEŞLİ DARK STORE", "location": "41.03520000000000,28.81850000000000", "address": "Bağcılar, Güneşli Mah. (Açılış: Aralık-22)"}, {"code": "F428", "name": "İNÖNÜ MAH. K. ÇEKMECE", "location": "41.01580000000000,28.79240000000000", "address": "Küçükçekmece, İnönü Mah. (Açılış: Aralık-23)"}];
+
+    // YÖNETİCİ KODU VE 15 ARDIŞIK KULLANICI KODU (100001 - 100015)
+    const ADMIN_ACCESS_CODE = "114144";
+    const INITIAL_USER_CODES = [
+      "606920",
+      "254271",
+      "208662",
+      "403460",
+      "405771",
+      "862161",
+      "521079",
+      "756282",
+      "531171",
+      "232256",
+      "960998",
+      "773787",
+      "322686",
+      "552518",
+      "732078"
+    ];
+
+    const KEYS = {
+      stores: "refik_webmap_code_v2_stores",
+      codes: "refik_webmap_code_v2_codes",
+      config: "refik_webmap_code_v2_config",
+      theme: "refik_webmap_code_v2_theme",
+      session: "refik_webmap_code_v2_session",
+      deviceId: "refik_webmap_code_v2_device_id"
+    };
+
+    const DEFAULT_CONFIG = {
+      brand: "REFİK WEBMAP",
+      title: "FİLE Market Şube Rehberi",
+      subtitle: "İstanbul Avrupa Yakası mağaza arama ve yönlendirme rehberi",
+      announcement: "Güncel şube rehberi aktif olarak hizmet vermektedir.",
+      defaultAddressText: "Adres bilgisi henüz doğrulanmadı",
+      phonePrefix: "08502539",
+      phonePrefix2: "08502549",
+      plugins: {
+        announcement: false,
+        counter: true,
+        maps: true,
+        call: true
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem(KEYS.deviceId);
+      if (!id) {
+        id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+        localStorage.setItem(KEYS.deviceId, id);
+      }
+      return id;
+    }
+
+    const DEVICE_ID = getOrCreateDeviceId();
+
+    function buildDefaultCodeRecords() {
+      const records = [
+        {
+          code: ADMIN_ACCESS_CODE,
+          role: "admin",
+          nickname: "Refik",
+          status: "active",
+          onlineDevices: {},
+          lastSeen: "",
+          isCustom: false
+        }
+      ];
+      INITIAL_USER_CODES.forEach(codeStr => {
+        records.push({
+          code: codeStr,
+          role: "user",
+          nickname: "",
+          status: "active",
+          onlineDevices: {},
+          lastSeen: "",
+          isCustom: false
+        });
+      });
+      return records;
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : structuredClone(fallback);
+      } catch {
+        return structuredClone(fallback);
+      }
+    }
+
+    function normalizeCodeRecords(saved) {
+      const defaults = buildDefaultCodeRecords();
+      if (!Array.isArray(saved) || !saved.length) return defaults;
+
+      const map = new Map();
+      defaults.forEach(d => map.set(d.code, d));
+
+      saved.forEach(item => {
+        if (!item || !/^\d{6}$/.test(String(item.code || ""))) return;
+        const code = String(item.code);
+        const existing = map.get(code);
+        if (existing) {
+          map.set(code, {
+            ...existing,
+            nickname: typeof item.nickname === "string" ? item.nickname : existing.nickname,
+            status: item.status === "blocked" ? "blocked" : "active",
+            onlineDevices: item.onlineDevices && typeof item.onlineDevices === "object" ? item.onlineDevices : {},
+            lastSeen: item.lastSeen || ""
+          });
+        } else if (code !== ADMIN_ACCESS_CODE) {
+          map.set(code, {
+            code,
+            role: "user",
+            nickname: typeof item.nickname === "string" ? item.nickname : "",
+            status: item.status === "blocked" ? "blocked" : "active",
+            onlineDevices: item.onlineDevices && typeof item.onlineDevices === "object" ? item.onlineDevices : {},
+            lastSeen: item.lastSeen || "",
+            isCustom: true
+          });
+        }
+      });
+
+      return Array.from(map.values());
+    }
+
+    let stores = loadJson(KEYS.stores, INITIAL_STORES);
+    stores = stores.map(s => {
+      if (s.code === "F448" && !String(s.location || "").trim()) {
+        return { ...s, location: "41.03520000000000,28.81850000000000", address: "Bağcılar, Güneşli Mah. (Açılış: Aralık-22)" };
+      }
+      if (s.code === "F428" && !String(s.location || "").trim()) {
+        return { ...s, location: "41.01580000000000,28.79240000000000", address: "Küçükçekmece, İnönü Mah. (Açılış: Aralık-23)" };
+      }
+      return s;
+    });
+    let codeRecords = normalizeCodeRecords(loadJson(KEYS.codes, null));
+    let rawCfg = loadJson(KEYS.config, DEFAULT_CONFIG);
+    let config = {
+      ...DEFAULT_CONFIG,
+      ...rawCfg,
+      plugins: { ...DEFAULT_CONFIG.plugins, ...(rawCfg.plugins || {}) }
+    };
+    let session = loadJson(KEYS.session, null);
+    let pendingConfirmCallback = null;
+    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("refik_webmap_code_sync_v2") : null;
+
+    function isCodeOnline(rec) {
+      if (!rec || !rec.onlineDevices) return false;
+      const now = Date.now();
+      return Object.values(rec.onlineDevices).some(ts => typeof ts === "number" && (now - ts) < 45000);
+    }
+
+    function touchOnlineHeartbeat() {
+      if (!session || !session.code) return;
+      const rec = codeRecords.find(r => r.code === session.code);
+      if (!rec || rec.status === "blocked") return;
+      rec.onlineDevices[DEVICE_ID] = Date.now();
+      rec.lastSeen = new Date().toLocaleString("tr-TR");
+      if (session.nickname) rec.nickname = session.nickname;
+      localStorage.setItem(KEYS.codes, JSON.stringify(codeRecords));
+      if (bc) bc.postMessage({ type: "SYNC" });
+    }
+
+    function clearCurrentDeviceOnline() {
+      codeRecords.forEach(rec => {
+        if (rec.onlineDevices && rec.onlineDevices[DEVICE_ID]) {
+          delete rec.onlineDevices[DEVICE_ID];
+        }
+      });
+      localStorage.setItem(KEYS.codes, JSON.stringify(codeRecords));
+      if (bc) bc.postMessage({ type: "SYNC" });
+    }
+
+    function saveAll() {
+      localStorage.setItem(KEYS.stores, JSON.stringify(stores));
+      localStorage.setItem(KEYS.codes, JSON.stringify(codeRecords));
+      localStorage.setItem(KEYS.config, JSON.stringify(config));
+      if (bc) bc.postMessage({ type: "SYNC" });
+    }
+
+    function saveSession() {
+      if (session) localStorage.setItem(KEYS.session, JSON.stringify(session));
+      else localStorage.removeItem(KEYS.session);
+    }
+
+    function requestApproval(title, message, onApproved) {
+      $("confirmTitle").textContent = title;
+      $("confirmMessage").textContent = message;
+      pendingConfirmCallback = onApproved;
+      $("confirmModal").classList.add("open");
+    }
+
+    $("confirmCancelBtn").addEventListener("click", () => {
+      pendingConfirmCallback = null;
+      $("confirmModal").classList.remove("open");
+    });
+
+    $("confirmOkBtn").addEventListener("click", () => {
+      const cb = pendingConfirmCallback;
+      pendingConfirmCallback = null;
+      $("confirmModal").classList.remove("open");
+      if (typeof cb === "function") cb();
+    });
+
+    function showAuthMsg(text, type = "err") {
+      const box = $("authMsg");
+      box.textContent = text;
+      box.className = `msg-box ${type}`;
+    }
+
+    function clearAuthMsg() {
+      const box = $("authMsg");
+      box.textContent = "";
+      box.className = "msg-box";
+    }
+
+    function applyTheme(theme, persist = true) {
+      const isDark = theme === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      $("themeToggle").checked = isDark;
+      if (persist) localStorage.setItem(KEYS.theme, isDark ? "dark" : "light");
+    }
+
+    $("themeToggle").addEventListener("change", e => {
+      applyTheme(e.target.checked ? "dark" : "light", true);
+    });
+
+    function applyConfigUI() {
+      $("brandText").textContent = config.brand || DEFAULT_CONFIG.brand;
+      $("pageTitle").textContent = config.title || DEFAULT_CONFIG.title;
+      $("pageSubtitle").textContent = config.subtitle || DEFAULT_CONFIG.subtitle;
+      document.title = `${config.brand || "Refik Webmap"} | ${config.title || "FİLE Market Rehberi"}`;
+
+      const annEl = $("announcementBar");
+      if (config.plugins.announcement && config.announcement && config.announcement.trim()) {
+        annEl.textContent = config.announcement.trim();
+        annEl.classList.add("active");
+      } else {
+        annEl.classList.remove("active");
+      }
+
+      $("count").style.display = config.plugins.counter ? "block" : "none";
+    }
+
+    function syncDrawerSessionUI() {
+      const isLoggedIn = !!(session && session.code);
+      const isAdmin = !!(isLoggedIn && session.role === "admin");
+
+      $("sessionActions").hidden = !isLoggedIn;
+      $("adminPanelRoot").hidden = !isAdmin;
+
+      if (!isLoggedIn) {
+        $("sessionTitle").textContent = "Oturum Durumu";
+        $("sessionMetaText").textContent = "Henüz kod girişi yapılmadı.";
+        return;
+      }
+
+      const who = session.nickname ? `${esc(session.nickname)} (${esc(session.code)})` : `Kod ${esc(session.code)}`;
+      $("sessionTitle").textContent = isAdmin ? `Yönetici · ${who}` : `Kullanıcı · ${who}`;
+      $("sessionMetaText").textContent = isAdmin
+        ? "Tüm ayarlara, mağaza yönetimine ve kullanıcı kod takibine erişiminiz açık."
+        : "Bu cihazda oturumunuz kayıtlıdır; uygulamayı açtığınızda doğrudan siteye yönlendirilirsiniz.";
+
+      if (isAdmin) {
+        renderAdminKpis();
+        renderCodeTracker();
+        renderStoresAdmin();
+        fillSettingsForm();
+      }
+    }
+
+    function openMenuDrawer() {
+      $("menuDrawer").classList.add("open");
+      $("drawerBackdrop").classList.add("open");
+      $("mainMenuToggle").classList.add("open");
+      syncDrawerSessionUI();
+    }
+
+    function closeMenuDrawer() {
+      $("menuDrawer").classList.remove("open");
+      $("drawerBackdrop").classList.remove("open");
+      $("mainMenuToggle").classList.remove("open");
+    }
+
+    $("mainMenuToggle").addEventListener("click", () => {
+      if ($("menuDrawer").classList.contains("open")) closeMenuDrawer();
+      else openMenuDrawer();
+    });
+    $("closeDrawerBtn").addEventListener("click", closeMenuDrawer);
+    $("drawerBackdrop").addEventListener("click", closeMenuDrawer);
+
+    // Sadece rakam girişini zorla (mobil sayısal klavye + yapıştırma koruması)
+    function enforceDigitsOnly(inputEl) {
+      if (!inputEl) return;
+      inputEl.addEventListener("input", () => {
+        const cleaned = inputEl.value.replace(/\D+/g, "").slice(0, 6);
+        if (inputEl.value !== cleaned) inputEl.value = cleaned;
+      });
+    }
+    enforceDigitsOnly($("accessCodeInput"));
+    enforceDigitsOnly($("newCodeInput"));
+
+    function enterWorkspace() {
+      $("authScreen").hidden = true;
+      $("mainWorkspace").hidden = false;
+      if ($("headerRouteBar")) $("headerRouteBar").hidden = false;
+      if ($("toggleRouteDrawerBtn")) $("toggleRouteDrawerBtn").hidden = !config.plugins.maps;
+      if ($("refreshSyncBtn")) $("refreshSyncBtn").hidden = false;
+      touchOnlineHeartbeat();
+      applyConfigUI();
+      renderStores();
+      syncDrawerSessionUI();
+    }
+
+    $("codeLoginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      clearAuthMsg();
+
+      const enteredCode = $("accessCodeInput").value.replace(/\D+/g, "").trim();
+      const enteredNick = $("nicknameInput").value.trim();
+
+      if (!/^\d{6}$/.test(enteredCode)) {
+        showAuthMsg("Lütfen 6 haneli sayısal kodu girin.", "err");
+        $("accessCodeInput").focus();
+        return;
+      }
+
+      const record = codeRecords.find(r => r.code === enteredCode);
+      if (!record) {
+        showAuthMsg("Girdiğiniz 6 haneli kod geçerli değil.", "err");
+        $("accessCodeInput").focus();
+        return;
+      }
+
+      if (record.status === "blocked") {
+        showAuthMsg("Bu erişim kodu yönetici tarafından engellenmiş.", "err");
+        return;
+      }
+
+      if (enteredNick) {
+        record.nickname = enteredNick;
+      } else if (!record.nickname && record.role === "admin") {
+        record.nickname = "Refik";
+      }
+
+      const activeNickname = record.nickname || "";
+      record.onlineDevices[DEVICE_ID] = Date.now();
+      record.lastSeen = new Date().toLocaleString("tr-TR");
+
+      session = {
+        code: record.code,
+        role: record.role,
+        nickname: activeNickname
+      };
+
+      saveSession();
+      saveAll();
+      enterWorkspace();
+    });
+
+    $("logoutBtn").addEventListener("click", () => {
+      clearCurrentDeviceOnline();
+      session = null;
+      saveSession();
+      closeMenuDrawer();
+      if ($("headerRouteBar")) $("headerRouteBar").hidden = true;
+      if ($("routePlannerBox")) $("routePlannerBox").hidden = true;
+      if ($("refreshSyncBtn")) $("refreshSyncBtn").hidden = true;
+      $("mainWorkspace").hidden = true;
+      $("authScreen").hidden = false;
+      $("codeLoginForm").reset();
+      syncDrawerSessionUI();
+      clearAuthMsg();
+    });
+
+    function renderLiveUsersBar() {
+      const bar = $("liveUsersBar");
+      if (!bar) return;
+
+      const onlineList = codeRecords.filter(r => isCodeOnline(r));
+      const namedOnline = onlineList.map(r => r.nickname ? `${r.nickname} (${r.code})` : r.code);
+      const roleTag = session && session.role === "admin" ? "YÖNETİCİ" : "KULLANICI";
+      const meLabel = session
+        ? (session.nickname ? `${session.nickname} · ${session.code}` : `Kod ${session.code}`)
+        : "";
+
+      bar.innerHTML = [
+        `<span class="live-badge">● ${onlineList.length} Çevrimiçi</span>`,
+        `<span class="role-pill">${esc(roleTag)}${meLabel ? ` · ${esc(meLabel)}` : ""}</span>`,
+        namedOnline.length ? `<span>Aktif: <b>${esc(namedOnline.join(", "))}</b></span>` : ""
+      ].filter(Boolean).join(" ");
+    }
+
+    function renderAdminKpis() {
+      const totalUserCodes = codeRecords.filter(r => r.role === "user").length;
+      const usedCodes = codeRecords.filter(r => r.role === "user" && r.nickname).length;
+      const onlineCount = codeRecords.filter(r => isCodeOnline(r)).length;
+      $("adminKpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-num">${totalUserCodes}</div><div class="kpi-label">Kullanıcı Kodu</div></div>
+        <div class="kpi-card"><div class="kpi-num">${usedCodes}</div><div class="kpi-label">İsim Tanımlı Kod</div></div>
+        <div class="kpi-card"><div class="kpi-num">${onlineCount}</div><div class="kpi-label">Çevrimiçi Oturum</div></div>
+        <div class="kpi-card"><div class="kpi-num">${stores.length}</div><div class="kpi-label">Kayıtlı Mağaza</div></div>
+      `;
+    }
+
+    function renderCodeTracker() {
+      $("codeTrackerList").innerHTML = codeRecords.map(rec => {
+        const online = isCodeOnline(rec);
+        const roleBadge = rec.role === "admin"
+          ? `<span class="status-dot status-online">YÖNETİCİ</span>`
+          : `<span class="status-dot status-active">KULLANICI</span>`;
+        const onlineBadge = online
+          ? `<span class="status-dot status-active">Çevrimiçi</span>`
+          : `<span class="status-dot status-passive">Çevrimdışı</span>`;
+        const blockBadge = rec.status === "blocked"
+          ? `<span class="status-dot status-blocked">Engelli</span>`
+          : "";
+
+        const nickText = rec.nickname ? `<b>${esc(rec.nickname)}</b>` : `<span style="color:var(--muted)">İsim girilmedi</span>`;
+        const seenText = rec.lastSeen ? ` · Son: ${esc(rec.lastSeen)}` : "";
+
+        const actionBtns = rec.role === "user"
+          ? `
+            <span style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="plain" type="button" onclick="toggleCodeBlock('${esc(rec.code)}')">${rec.status === "blocked" ? "Aktif Yap" : "Engelle"}</button>
+              ${rec.isCustom ? `<button class="danger-btn" type="button" onclick="deleteCustomCode('${esc(rec.code)}')">Sil</button>` : ""}
+            </span>
+          `
+          : "";
+
+        return `
+          <div class="row-item">
+            <div>
+              <div><b>${esc(rec.code)}</b> ${roleBadge} ${onlineBadge} ${blockBadge}</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:3px">Ad: ${nickText}${seenText}</div>
+            </div>
+            <div>${actionBtns}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    $("addCodeForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const newCode = $("newCodeInput").value.replace(/\D+/g, "").trim();
+      const newNick = $("newCodeNickInput").value.trim();
+
+      if (!/^\d{6}$/.test(newCode)) {
+        alert("Lütfen 6 haneli sayısal bir kod girin.");
+        return;
+      }
+      if (codeRecords.some(r => r.code === newCode)) {
+        alert("Bu 6 haneli kod zaten listede mevcut.");
+        return;
+      }
+
+      codeRecords.push({
+        code: newCode,
+        role: "user",
+        nickname: newNick,
+        status: "active",
+        onlineDevices: {},
+        lastSeen: "",
+        isCustom: true
+      });
+
+      saveAll();
+      $("addCodeForm").reset();
+      renderAdminKpis();
+      renderCodeTracker();
+    });
+
+    window.toggleCodeBlock = code => {
+      const rec = codeRecords.find(r => r.code === code && r.role === "user");
+      if (!rec) return;
+      rec.status = rec.status === "blocked" ? "active" : "blocked";
+      saveAll();
+      renderAdminKpis();
+      renderCodeTracker();
+      renderLiveUsersBar();
+    };
+
+    window.deleteCustomCode = code => {
+      requestApproval("Kodu Sil", `${code} numaralı özel kullanıcı kodu silinsin mi?`, () => {
+        codeRecords = codeRecords.filter(r => !(r.code === code && r.isCustom));
+        saveAll();
+        renderAdminKpis();
+        renderCodeTracker();
+        renderLiveUsersBar();
+      });
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const targetId = btn.dataset.tab;
+        document.querySelectorAll(".tab-pane").forEach(pane => {
+          pane.hidden = pane.id !== targetId;
+        });
+      });
+    });
+
+    const getStoreSuffix = s => {
+      const c = String((s && s.code) || "").trim();
+      return /^F\d{3}$/i.test(c) ? c.slice(-3) : "";
+    };
+    const phonePrimary = s => (config.phonePrefix || "08502539") + getStoreSuffix(s);
+    const phoneSecondary = s => (config.phonePrefix2 || "08502549") + getStoreSuffix(s);
+    const formatPhone = num => {
+      const clean = String(num || "").replace(/\s+/g, "");
+      if (clean.length === 8) return clean.replace(/(\d{4})(\d{3})(\d)/, "$1 $2 $3");
+      return clean.replace(/(\d{4})(\d{3})(\d)(\d{3})/, "$1 $2 $3 $4");
+    };
+    function formatPhoneRich(num) {
+      const formatted = formatPhone(num);
+      return esc(formatted).replace(/(253|254)/g, '<span class="phone-diff-digit">$1</span>');
+    }
+
+    function extractCoordsFromText(str) {
+      if (!str) return null;
+      const m = String(str).match(/(-?\d{1,2}\.\d+)[\s,;]+(-?\d{1,3}\.\d+)/);
+      return m ? { lat: m[1], lng: m[2] } : null;
+    }
+
+    function buildStoreMapUrls(store) {
+      const coords = extractCoordsFromText(store.location || "");
+      const query = coords
+        ? `${coords.lat},${coords.lng}`
+        : ("FİLE Market " + store.name + " İstanbul " + (store.address || ""));
+      const googleUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+      const yandexUrl = coords
+        ? `https://yandex.com.tr/maps/?pt=${encodeURIComponent(coords.lng)},${encodeURIComponent(coords.lat)}&z=17&l=map`
+        : `https://yandex.com.tr/maps/?text=${encodeURIComponent(query)}`;
+      const alpineQuestUrl = coords
+        ? `geo:${coords.lat},${coords.lng}(${encodeURIComponent("FİLE Market " + store.name)})`
+        : `geo:0,0?q=${encodeURIComponent(query)}`;
+      return { googleUrl, yandexUrl, alpineQuestUrl, hasCustomLoc: Boolean(coords) };
+    }
+
+    function openCallPicker(code, name) {
+      const storeObj = { code };
+      const p1 = phonePrimary(storeObj);
+      const p2 = phoneSecondary(storeObj);
+      $("callPickerTitle").textContent = `${name}${code ? ` (${code})` : ""}`;
+      $("callPickerStoreInfo").textContent = "Aramak için bir numara seçin:";
+      $("callOptionPrimary").href = `tel:${p1}`;
+      $("callOptionPrimaryNum").innerHTML = formatPhoneRich(p1);
+      $("callOptionSecondary").href = `tel:${p2}`;
+      $("callOptionSecondaryNum").innerHTML = formatPhoneRich(p2);
+      $("callPickerModal").classList.add("open");
+    }
+
+    $("callPickerCloseBtn").addEventListener("click", () => $("callPickerModal").classList.remove("open"));
+    $("callPickerModal").addEventListener("click", e => {
+      if (e.target === $("callPickerModal")) $("callPickerModal").classList.remove("open");
+    });
+
+    const GOOGLE_MAPS_ICON_SVG = `<img width="36" height="36" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Google_Maps_icon_%282026%29.svg/960px-Google_Maps_icon_%282026%29.svg.png" loading="lazy" alt="Google Maps">`;
+    const YANDEX_NAVIGATOR_ICON_SVG = `<img width="36" height="36" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/YandexNavigatorLogo.svg/960px-YandexNavigatorLogo.svg.png" loading="lazy" alt="Yandex Navigator">`;
+    const ALPINEQUEST_ICON_SVG = `<svg viewBox="0 0 48 48" role="img" aria-label="AlpineQuest"><path fill="#2e7d32" d="M24 3 3 41h42L24 3Z"/><path fill="#a5d6a7" d="m24 3 9 16-7-3-5 7-5-4 8-16Z"/><path fill="#fff" d="m13 34 7-11 4 6 4-5 8 10H13Z"/><path fill="#fbc02d" d="m20 41 4-8 4 8h-8Z"/></svg>`;
+
+    let storeSearchQuery = "";
+    let routeStops = [];
+
+    function getStoreRouteKey(s) {
+      return `${String(s.code || "").trim()}__${String(s.name || "").trim()}`;
+    }
+
+    function getStoreRouteQuery(s) {
+      const coords = extractCoordsFromText(s.location || "");
+      if (coords) return `${coords.lat},${coords.lng}`;
+      return `FİLE Market ${s.name} İstanbul ${s.address || ""}`.trim();
+    }
+
+    function getSortedStoresForSelect() {
+      return [...stores].sort((a, b) => {
+        const aCode = String((a && a.code) || "").trim();
+        const bCode = String((b && b.code) || "").trim();
+        if (Boolean(aCode) !== Boolean(bCode)) return aCode ? -1 : 1;
+        return String(a.name || "").localeCompare(String(b.name || ""), "tr");
+      });
+    }
+
+    function syncRouteSelectOptions() {
+      const sel = $("routeStoreSelect");
+      if (!sel) return;
+      const prevVal = sel.value;
+      const sorted = getSortedStoresForSelect();
+      sel.innerHTML = `<option value="">Mağaza seçin...</option>` + sorted.map(s => {
+        const key = getStoreRouteKey(s);
+        const label = s.code ? `${s.code} - ${s.name}` : s.name;
+        return `<option value="${esc(key)}">${esc(label)}</option>`;
+      }).join("");
+      if (prevVal && sorted.some(s => getStoreRouteKey(s) === prevVal)) {
+        sel.value = prevVal;
+      }
+    }
+
+    let isRouteDrawerOpen = false;
+
+    function setRouteDrawerOpen(open) {
+      isRouteDrawerOpen = Boolean(open) && Boolean(config.plugins.maps);
+      const plannerBox = $("routePlannerBox");
+      const toggleBtn = $("toggleRouteDrawerBtn");
+      if (plannerBox) plannerBox.hidden = !isRouteDrawerOpen;
+      if (toggleBtn) {
+        toggleBtn.classList.toggle("active", isRouteDrawerOpen);
+        toggleBtn.setAttribute("aria-expanded", isRouteDrawerOpen ? "true" : "false");
+      }
+    }
+
+    if ($("toggleRouteDrawerBtn")) {
+      $("toggleRouteDrawerBtn").addEventListener("click", () => {
+        setRouteDrawerOpen(!isRouteDrawerOpen);
+      });
+    }
+    if ($("closeRouteBoxBtn")) {
+      $("closeRouteBoxBtn").addEventListener("click", () => {
+        setRouteDrawerOpen(false);
+      });
+    }
+
+    function renderRoutePlanner() {
+      const countPill = $("routeStopCount");
+      const headerBadge = $("headerRouteBadge");
+      const headerBar = $("headerRouteBar");
+      const listEl = $("routeStopsList");
+      const footerEl = $("routeFooterActions");
+      const plannerBox = $("routePlannerBox");
+      if (!countPill || !listEl || !footerEl || !plannerBox) return;
+
+      const isLoggedIn = Boolean(session && session.code);
+      if (headerBar) headerBar.hidden = !isLoggedIn;
+      const toggleBtnEl = $("toggleRouteDrawerBtn");
+      if (toggleBtnEl) toggleBtnEl.hidden = !config.plugins.maps;
+      if (!config.plugins.maps) {
+        isRouteDrawerOpen = false;
+        plannerBox.hidden = true;
+      } else {
+        plannerBox.hidden = !isRouteDrawerOpen;
+      }
+
+      const labelTxt = `${routeStops.length} durak`;
+      countPill.textContent = labelTxt;
+      if (headerBadge) headerBadge.textContent = labelTxt;
+      footerEl.hidden = routeStops.length === 0;
+
+      listEl.innerHTML = routeStops.map((stop, idx) => {
+        const label = stop.code ? `${stop.code} · ${stop.name}` : stop.name;
+        const isLast = idx === routeStops.length - 1;
+        const roleTag = isLast ? " (Son Durak)" : "";
+        return `
+          <li class="route-stop-item">
+            <div class="route-stop-info">
+              <span class="route-stop-num">${idx + 1}</span>
+              <span class="route-stop-name" title="${esc(label)}">${esc(label)}${roleTag}</span>
+            </div>
+            <div class="route-stop-actions">
+              <button class="plain route-mini-btn" type="button" onclick="moveRouteStop(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="Yukarı taşı">↑</button>
+              <button class="plain route-mini-btn" type="button" onclick="moveRouteStop(${idx}, 1)" ${isLast ? "disabled" : ""} title="Aşağı taşı">↓</button>
+              <button class="danger-btn route-mini-btn" type="button" onclick="removeRouteStop(${idx})" title="Duraktan çıkar">✕</button>
+            </div>
+          </li>
+        `;
+      }).join("");
+    }
+
+    window.addStoreToRouteByKey = key => {
+      const found = stores.find(s => getStoreRouteKey(s) === key);
+      if (!found) return;
+      if (routeStops.length >= 10) {
+        alert("Tek seferde en fazla 10 durak ekleyebilirsiniz.");
+        return;
+      }
+      routeStops.push({
+        key: getStoreRouteKey(found),
+        code: found.code || "",
+        name: found.name || "",
+        query: getStoreRouteQuery(found)
+      });
+      renderRoutePlanner();
+      renderStores();
+    };
+
+    window.removeRouteStop = idx => {
+      routeStops.splice(idx, 1);
+      renderRoutePlanner();
+      renderStores();
+    };
+
+    window.moveRouteStop = (idx, dir) => {
+      const target = idx + dir;
+      if (target < 0 || target >= routeStops.length) return;
+      const temp = routeStops[idx];
+      routeStops[idx] = routeStops[target];
+      routeStops[target] = temp;
+      renderRoutePlanner();
+    };
+
+    $("routeAddBtn").addEventListener("click", () => {
+      const key = $("routeStoreSelect").value;
+      if (!key) return;
+      window.addStoreToRouteByKey(key);
+      $("routeStoreSelect").value = "";
+    });
+
+    $("routeClearBtn").addEventListener("click", () => {
+      routeStops = [];
+      renderRoutePlanner();
+      renderStores();
+    });
+
+    $("routeStartGmapsBtn").addEventListener("click", () => {
+      if (!routeStops.length) return;
+      const destination = encodeURIComponent(routeStops[routeStops.length - 1].query);
+      const waypoints = routeStops
+        .slice(0, -1)
+        .map(s => encodeURIComponent(s.query))
+        .join("%7C");
+      let url = `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${destination}`;
+      if (waypoints) {
+        url += `&waypoints=${waypoints}`;
+      }
+      window.open(url, "_blank", "noopener");
+    });
+
+    function renderStores() {
+      syncRouteSelectOptions();
+      renderRoutePlanner();
+
+      const q = storeSearchQuery.trim().toLocaleLowerCase("tr");
+      const list = stores
+        .filter(s =>
+          (s.name + " " + (s.code || "") + " " + phonePrimary(s) + " " + phoneSecondary(s) + " " + (s.address || ""))
+            .toLocaleLowerCase("tr")
+            .includes(q)
+        )
+        .sort((a, b) => {
+          const aHasCode = Boolean(String((a && a.code) || "").trim());
+          const bHasCode = Boolean(String((b && b.code) || "").trim());
+          if (aHasCode !== bHasCode) return aHasCode ? -1 : 1;
+          return 0;
+        });
+
+      $("count").textContent = `${list.length} mağaza gösteriliyor · Toplam ${stores.length} kayıt`;
+      const emptyAddrLabel = config.defaultAddressText || DEFAULT_CONFIG.defaultAddressText;
+
+      $("cards").innerHTML = list.map(s => {
+        const { googleUrl, yandexUrl, alpineQuestUrl, hasCustomLoc } = buildStoreMapUrls(s);
+        const locBadge = hasCustomLoc ? ` · <span style="color:var(--accent);font-weight:700">Konum tanımlı</span>` : "";
+        const mapBtns = [
+          config.plugins.maps ? `<a class="link google map-icon-btn" target="_blank" rel="noopener" href="${esc(googleUrl)}" title="Google Haritalar">${GOOGLE_MAPS_ICON_SVG}</a>` : "",
+          config.plugins.maps ? `<a class="link yandex map-icon-btn" target="_blank" rel="noopener" href="${esc(yandexUrl)}" title="Yandex Navigator">${YANDEX_NAVIGATOR_ICON_SVG}</a>` : "",
+          config.plugins.maps ? `<a class="link alpinequest map-icon-btn" href="${esc(alpineQuestUrl)}" title="AlpineQuest">${ALPINEQUEST_ICON_SVG}</a>` : "",
+          config.plugins.call ? `<button class="link call" type="button" onclick="openCallPicker('${esc(s.code)}', '${esc(s.name)}')">Ara</button>` : ""
+        ].filter(Boolean).join("");
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="name">${esc(s.name)}</div>
+              ${s.code ? `<span class="code-badge">${esc(s.code)}</span>` : ""}
+            </div>
+            <div class="meta">${formatPhoneRich(phonePrimary(s))} · ${formatPhoneRich(phoneSecondary(s))}${locBadge}</div>
+            <div class="address">${esc(s.address || emptyAddrLabel)}</div>
+            <div class="actions">${mapBtns}</div>
+          </article>
+        `;
+      }).join("");
+
+      if (!list.length) {
+        $("cards").innerHTML = `<div class="card-search-empty"><p style="color:var(--muted);font-size:14px">Aramanızla eşleşen mağaza bulunamadı.</p></div>`;
+      }
+
+      renderLiveUsersBar();
+    }
+
+    $("storeSearchInput").addEventListener("input", e => {
+      storeSearchQuery = e.target.value;
+      renderStores();
+    });
+
+    function renderStoresAdmin() {
+      $("adminStoreList").innerHTML = stores.map((s, i) => `
+        <div class="row-item">
+          <span>${s.code ? `<b>${esc(s.code)}</b> · ` : ""}${esc(s.name)}</span>
+          <span style="display:flex;gap:6px">
+            <button class="plain" type="button" onclick="editStore(${i})">Düzenle</button>
+            <button class="danger-btn" type="button" onclick="deleteStore(${i})">Sil</button>
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function updateCoordPreview() {
+      const raw = $("location").value.trim();
+      const box = $("coordPreview");
+      if (!box) return;
+      if (!raw) {
+        box.textContent = "";
+        return;
+      }
+      const coords = extractCoordsFromText(raw);
+      box.textContent = coords
+        ? `✓ Algılanan koordinat: ${coords.lat}, ${coords.lng}`
+        : "Not: Koordinat formatı (enlem, boylam) girerseniz haritalar doğrudan noktayı açar.";
+    }
+
+    $("location").addEventListener("input", updateCoordPreview);
+
+    window.editStore = i => {
+      const s = stores[i];
+      $("code").value = s.code || "";
+      $("name").value = s.name || "";
+      $("location").value = s.location || "";
+      $("address").value = s.address || "";
+      $("storeForm").dataset.edit = String(i);
+      updateCoordPreview();
+    };
+
+    window.deleteStore = i => {
+      const target = stores[i];
+      requestApproval("Mağaza Silme", `${target.name} kaydı silinsin mi?`, () => {
+        stores.splice(i, 1);
+        saveAll();
+        renderStores();
+        renderStoresAdmin();
+        renderAdminKpis();
+      });
+    };
+
+    $("cancelStoreEdit").addEventListener("click", () => {
+      $("storeForm").reset();
+      delete $("storeForm").dataset.edit;
+      updateCoordPreview();
+    });
+
+    $("storeForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const code = $("code").value.trim().toUpperCase();
+      const name = $("name").value.trim();
+      const location = $("location").value.trim();
+      const address = $("address").value.trim();
+      if (code && !/^F\d{3}$/.test(code)) {
+        alert("Mağaza kodu F ve 3 rakamdan oluşmalıdır (örn. F127).");
+        return;
+      }
+      const obj = { code, name, location, address };
+      const idx = $("storeForm").dataset.edit;
+      if (idx !== undefined) stores[Number(idx)] = obj;
+      else stores.push(obj);
+      saveAll();
+      $("storeForm").reset();
+      delete $("storeForm").dataset.edit;
+      updateCoordPreview();
+      renderStores();
+      renderStoresAdmin();
+      renderAdminKpis();
+    });
+
+    $("resetStoresDefaultBtn").addEventListener("click", () => {
+      requestApproval("Varsayılan Listeye Dön", "Tüm mağaza değişiklikleri sıfırlansın mı?", () => {
+        stores = structuredClone(INITIAL_STORES);
+        saveAll();
+        renderStores();
+        renderStoresAdmin();
+        renderAdminKpis();
+      });
+    });
+
+    $("exportStoresBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      const url = URL.createObjectURL(new Blob([JSON.stringify(stores, null, 2)], { type: "application/json" }));
+      a.href = url;
+      a.download = "refik-webmap-magazalar.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    $("importStoresFile").addEventListener("change", async e => {
+      try {
+        const parsed = JSON.parse(await e.target.files[0].text());
+        if (!Array.isArray(parsed) || !parsed.every(s => s && s.name)) throw new Error();
+        stores = parsed;
+        saveAll();
+        renderStores();
+        renderStoresAdmin();
+        renderAdminKpis();
+      } catch {
+        alert("Geçerli bir mağaza JSON dosyası seçin.");
+      }
+      e.target.value = "";
+    });
+
+    function fillSettingsForm() {
+      $("cfgBrand").value = config.brand || "";
+      $("cfgTitle").value = config.title || "";
+      $("cfgSubtitle").value = config.subtitle || "";
+      $("cfgAnnouncement").value = config.announcement || "";
+      $("cfgPhone1").value = config.phonePrefix || "08502539";
+      $("cfgPhone2").value = config.phonePrefix2 || "08502549";
+      $("cfgPlugAnnouncement").checked = Boolean(config.plugins.announcement);
+      $("cfgPlugCounter").checked = Boolean(config.plugins.counter);
+      $("cfgPlugMaps").checked = Boolean(config.plugins.maps);
+      $("cfgPlugCall").checked = Boolean(config.plugins.call);
+    }
+
+    $("siteSettingsForm").addEventListener("submit", e => {
+      e.preventDefault();
+      config.brand = $("cfgBrand").value.trim() || DEFAULT_CONFIG.brand;
+      config.title = $("cfgTitle").value.trim() || DEFAULT_CONFIG.title;
+      config.subtitle = $("cfgSubtitle").value.trim();
+      config.announcement = $("cfgAnnouncement").value.trim();
+      config.phonePrefix = $("cfgPhone1").value.trim() || "08502539";
+      config.phonePrefix2 = $("cfgPhone2").value.trim() || "08502549";
+      config.plugins = {
+        announcement: $("cfgPlugAnnouncement").checked,
+        counter: $("cfgPlugCounter").checked,
+        maps: $("cfgPlugMaps").checked,
+        call: $("cfgPlugCall").checked
+      };
+      saveAll();
+      applyConfigUI();
+      renderStores();
+    });
+
+    $("refreshSyncBtn").addEventListener("click", () => {
+      const btn = $("refreshSyncBtn");
+      btn.classList.remove("spinning", "synced");
+      void btn.offsetWidth;
+      btn.classList.add("spinning");
+
+      stores = loadJson(KEYS.stores, INITIAL_STORES).map(s => {
+        if (s.code === "F448" && !String(s.location || "").trim()) {
+          return { ...s, location: "41.03520000000000,28.81850000000000", address: "Bağcılar, Güneşli Mah. (Açılış: Aralık-22)" };
+        }
+        if (s.code === "F428" && !String(s.location || "").trim()) {
+          return { ...s, location: "41.01580000000000,28.79240000000000", address: "Küçükçekmece, İnönü Mah. (Açılış: Aralık-23)" };
+        }
+        return s;
+      });
+      codeRecords = normalizeCodeRecords(loadJson(KEYS.codes, null));
+      rawCfg = loadJson(KEYS.config, DEFAULT_CONFIG);
+      config = {
+        ...DEFAULT_CONFIG,
+        ...rawCfg,
+        plugins: { ...DEFAULT_CONFIG.plugins, ...(rawCfg.plugins || {}) }
+      };
+      touchOnlineHeartbeat();
+      applyConfigUI();
+      renderStores();
+      syncDrawerSessionUI();
+
+      btn.title = "Senkronize edildi";
+      setTimeout(() => {
+        btn.classList.remove("spinning");
+        btn.classList.add("synced");
+        setTimeout(() => {
+          btn.classList.remove("synced");
+          btn.title = "Senkronize Et";
+        }, 1200);
+      }, 650);
+    });
+
+    if (bc) {
+      bc.onmessage = ev => {
+        if (ev.data && ev.data.type === "SYNC") {
+          stores = loadJson(KEYS.stores, INITIAL_STORES);
+          codeRecords = normalizeCodeRecords(loadJson(KEYS.codes, null));
+          renderLiveUsersBar();
+          if (session && session.role === "admin" && $("menuDrawer").classList.contains("open")) {
+            renderAdminKpis();
+            renderCodeTracker();
+          }
+        }
+      };
+    }
+
+    window.addEventListener("storage", e => {
+      if (Object.values(KEYS).includes(e.key)) {
+        stores = loadJson(KEYS.stores, INITIAL_STORES);
+        codeRecords = normalizeCodeRecords(loadJson(KEYS.codes, null));
+        renderLiveUsersBar();
+        if (session && session.role === "admin") {
+          renderAdminKpis();
+          renderCodeTracker();
+        }
+      }
+    });
+
+    setInterval(() => {
+      if (session && session.code) {
+        touchOnlineHeartbeat();
+        renderLiveUsersBar();
+      }
+    }, 15000);
+
+    // AÇILIŞ BAŞLATMA (AÇILIŞ ANİMASYONU KALDIRILDI - DİREKT AÇILIR)
+    applyTheme(localStorage.getItem(KEYS.theme) || "light", false);
+    applyConfigUI();
+    syncDrawerSessionUI();
+
+    if (session && session.code) {
+      const rec = codeRecords.find(r => r.code === session.code);
+      if (rec && rec.status !== "blocked") {
+        enterWorkspace();
+      } else {
+        session = null;
+        saveSession();
+      }
+    }
+  </script>
+</body>
+</html>
